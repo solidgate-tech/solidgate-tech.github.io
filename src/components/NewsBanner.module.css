@@ -1,42 +1,54 @@
 .banner {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 28px;
-  align-items: start;
-  padding: 20px 28px;
+  align-items: center;
+  padding: 18px 28px;
+  overflow: hidden;
 }
 
 .label {
-  padding-top: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--text-on-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.list {
+/* All items share one grid cell, so the banner keeps the height of the tallest one */
+.viewport {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .item {
+  grid-area: 1 / 1;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  height: 100%;
-  padding: 12px 16px;
-  border-radius: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
   color: var(--text-on-light);
   text-decoration: none;
-  transition: background 0.2s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
 }
 
-.item:hover {
-  background: var(--accent-hover);
+.item.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.45s ease 0.1s, transform 0.45s ease 0.1s, visibility 0s;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .tag {
@@ -49,7 +61,7 @@
 
 .title {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: clamp(18px, 1.6vw, 22px);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -60,27 +72,99 @@
 }
 
 .cta {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 14px;
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--text-on-light);
+  color: var(--text);
+  font-size: 15px;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.item:hover .cta {
+  background: #2a2a2a;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dotActive {
+  width: 28px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dotActive:not(:has(.progress)) {
+  background: var(--text-on-light);
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  background: var(--text-on-light);
+  transform-origin: left;
+  animation: fill linear forwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .item.active {
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0s;
+  }
 }
 
 @media (max-width: 767px) {
   .banner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 16px 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label dots"
+      "items items";
+    gap: 14px;
+    padding: 18px 20px;
   }
 
   .label {
-    padding: 0 16px;
+    grid-area: label;
+    justify-self: start;
   }
 
-  .list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+  .dots {
+    grid-area: dots;
+  }
+
+  .viewport {
+    grid-area: items;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 }
