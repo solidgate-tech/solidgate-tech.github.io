@@ -33,17 +33,13 @@ export function NewsBanner({ items, className }) {
   return (
     <aside
       className={className}
-      aria-labelledby="news-banner-label"
+      aria-label="News"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
       <Card variant="lime" className={styles.banner}>
-        <p id="news-banner-label" className={styles.label}>
-          News
-        </p>
-
         <div className={styles.viewport} aria-live={paused ? "polite" : "off"}>
           {live.map((item, i) => (
             <a
