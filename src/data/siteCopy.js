@@ -1,5 +1,5 @@
 export const HERO_STATEMENT =
-  "Solidgate is a payment orchestration platform trusted by 150+ digital businesses. We build the infrastructure behind global payments — and we're looking for engineers who design systems, not just maintain them.";
+  "Solidgate is a payment orchestration platform trusted by 500+ digital businesses. We build the infrastructure behind global payments — and we're looking for engineers who design systems, not just maintain them.";
 
 export const ABOUT_PARAGRAPHS = [
   [
@@ -20,7 +20,7 @@ export const ABOUT_PARAGRAPHS = [
     },
     {
       text:
-        " Solidgate engineers don't maintain systems — they design them. We build the architecture behind seamless global payments, trusted by 150+ digital leaders. They take a holistic approach to problem-solving, designing systems with scalability, security, and business impact in mind. They understand the entire system lifecycle and make architectural decisions that drive business value.",
+        " Solidgate engineers don't maintain systems — they design them. We build the architecture behind seamless global payments, trusted by 500+ digital leaders. They take a holistic approach to problem-solving, designing systems with scalability, security, and business impact in mind. They understand the entire system lifecycle and make architectural decisions that drive business value.",
       highlight: false,
     },
   ],

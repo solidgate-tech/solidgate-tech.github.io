@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ResearchBanner } from "../components/ResearchBanner";
+import { AnnouncementBanner } from "../components/AnnouncementBanner";
 import { TechRadar } from "../components/radar/TechRadar";
 import { PillTabs } from "../components/ui/PillTabs";
+import { OPEN_SOURCE_BANNER } from "../data/openSource";
 import {
   LATEST_RADAR_YEAR,
   RADAR_CONFIG,
@@ -21,7 +22,9 @@ export function TechRadarPage() {
 
   return (
     <div className={styles.page}>
-      <ResearchBanner className={`container ${styles.research}`} />
+      {OPEN_SOURCE_BANNER.live && (
+        <AnnouncementBanner announcement={OPEN_SOURCE_BANNER} className={`container ${styles.banner}`} />
+      )}
 
       <div className={styles.stage}>
         <h1 className={styles.title}>
