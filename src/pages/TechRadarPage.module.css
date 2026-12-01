@@ -3,7 +3,7 @@
 }
 
 .banner {
-  margin-bottom: clamp(48px, 6vw, 96px);
+  margin-bottom: clamp(40px, 5vw, 72px);
 }
 
 .stage {
