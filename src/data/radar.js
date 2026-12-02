@@ -203,7 +203,7 @@ export const RADAR_CONFIG = {
   },
   2026: {
     ...DEFAULT_RADAR_CONFIG,
-    date: getLastUpdated("2026-07-10"),
+    date: getLastUpdated("2026-12-02"),
     title: "Tech Radar 2026",
     entries: [
       // Languages & Frameworks
@@ -248,6 +248,7 @@ export const RADAR_CONFIG = {
       { label: "OpenSearch", quadrant: 2, ring: 0, moved: 0 },
       { label: "MongoDB", quadrant: 2, ring: 3, moved: -1 },
       { label: "MySQL", quadrant: 2, ring: 3, moved: -1 },
+      { label: "Snowflake", quadrant: 2, ring: 0, moved: 2 },
       // Techniques, Tools & AI
       { label: "TBD", quadrant: 3, ring: 0, moved: 0 },
       { label: "Buf (gRPC)", quadrant: 3, ring: 0, moved: 0 },
